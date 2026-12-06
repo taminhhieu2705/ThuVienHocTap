@@ -29,3 +29,14 @@
   </iframe>
 </body>
 </html>
+<script>
+window.addEventListener('message', function(ev) {
+  var d = ev && ev.data;
+  if (!d || !window.AppInventor || typeof window.AppInventor.setWebViewString !== 'function') return;
+  if (d.type === 'TVHT_APK_TTS') {
+    window.AppInventor.setWebViewString(d.seq + '|' + d.lang + '|' + d.country + '|' + d.rate + '|' + d.text);
+  } else if (d.type === 'TVHT_APK_TTS_STOP') {
+    window.AppInventor.setWebViewString(d.seq + '|STOP');
+  }
+});
+</script>
