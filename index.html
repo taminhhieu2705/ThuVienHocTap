@@ -22,11 +22,26 @@
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbybjAannUU335wBXQx5xIfUJNkqtjuNiuTxywh7yU6Pr7RVAsh-TEQNiioIk70LDvCvQg/exec"
-    allow="clipboard-write; fullscreen"
-    allowfullscreen>
-  </iframe>
+  <iframe id="tvhtFrame" allow="clipboard-write; microphone; fullscreen" allowfullscreen></iframe>
+  <script>
+    (function () {
+      var baseExec = "https://script.google.com/macros/s/AKfycbybjAannUU335wBXQx5xIfUJNkqtjuNiuTxywh7yU6Pr7RVAsh-TEQNiioIk70LDvCvQg/exec";
+      var q = window.location.search || "";
+      document.getElementById("tvhtFrame").src = baseExec + q;
+  
+      window.addEventListener("message", function (ev) {
+        if (!ev || !ev.data || !window.AppInventor || typeof window.AppInventor.setWebViewString !== "function") return;
+        var d = ev.data;
+        if (d.type === "TVHT_OPEN_URL" && d.url) {
+          window.AppInventor.setWebViewString(Date.now() + "|OPEN_URL|" + d.url);
+        } else if (d.type === "TVHT_APK_TTS") {
+          window.AppInventor.setWebViewString(d.seq + "|" + d.lang + "|" + d.country + "|" + d.rate + "|" + d.text);
+        } else if (d.type === "TVHT_APK_TTS_STOP") {
+          window.AppInventor.setWebViewString(d.seq + "|STOP");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 <script>
