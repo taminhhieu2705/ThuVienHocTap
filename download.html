@@ -306,6 +306,13 @@
 
   <script>
     (function() {
+      if (window.location && window.location.protocol === 'file:') {
+        var base = 'https://taminhhieu2705.github.io/ThuVienHocTap/';
+        var bAnd = document.getElementById('btnAndroid');
+        var bWeb = document.getElementById('btnWeb');
+        if (bAnd) bAnd.setAttribute('href', base + 'ThuVienHocTap.apk');
+        if (bWeb) bWeb.setAttribute('href', base + 'index.html');
+      }
       var ua = navigator.userAgent || '';
       var tip = document.getElementById('deviceTip');
       var btnWeb = document.getElementById('btnWeb');
