@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tải Ứng Dụng — Thư Viện Học Tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Serif', 'Times New Roman', Georgia, serif;
+      background: linear-gradient(155deg, #f8fafc 0%, #eef2ff 50%, #f0fdfa 100%);
+      color: #0f172a;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.10);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 52%, #0284c7 100%);
+      color: #ffffff;
+      padding: 26px 22px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 18%, rgba(255,255,255,0.16), transparent 45%),
+                  radial-gradient(circle at 12% 88%, rgba(56,189,248,0.20), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+    .hero h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 13.5px;
+      color: #e0f2fe;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .hero-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+    .body { padding: 20px 18px 22px; }
+    .device-tip {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .device-tip.ios {
+      display: block;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .device-tip.android {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .device-tip.desktop {
+      display: block;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-android {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.24);
+    }
+    .btn-web {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-web.primary-focus {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+    }
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hl-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #334155;
+      font-weight: 600;
+    }
+    .hl-item strong {
+      display: block;
+      color: #0f172a;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .guide-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+    .guide-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 9px;
+    }
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .steps li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .ios-note {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #581c87;
+      font-weight: 600;
+    }
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .footer {
+      text-align: center;
+      padding: 12px 16px 15px;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+      border-top: 1px solid #f1f5f9;
+      background: #fcfcfd;
+    }
+    @media (max-width: 400px) {
+      .highlights { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="logo-badge">📚</div>
+        <h1>Thư Viện Học Tập</h1>
+        <p>Học tương tác trực quan • Luyện đề thông minh mọi lúc</p>
+        <div class="pill-row">
+          <span class="hero-pill">K-12 &amp; Đại học</span>
+          <span class="hero-pill">Tiếng Anh A1–C2</span>
+          <span class="hero-pill">Game Toán 100+ màn</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="body">
+      <div id="deviceTip" class="device-tip"></div>
+
+      <div id="actionsBox" class="actions">
+        <a id="btnAndroid" class="btn btn-android" href="./ThuVienHocTap.apk" download="ThuVienHocTap.apk">
+          <span>📲</span>
+          <span>Tải Ứng Dụng Android (.apk)</span>
+        </a>
+        <a id="btnWeb" class="btn btn-web" href="./index.html">
+          <span>🌐</span>
+          <span>Mở Học Ngay Trên Web</span>
+        </a>
+      </div>
+
+      <div class="highlights">
+        <div class="hl-item"><strong>🔊 Phát âm chuẩn trên APK</strong>Hỗ trợ đọc từ vựng &amp; đề ngoại ngữ mượt mà trên Android.</div>
+        <div class="hl-item"><strong>📝 Kho đề 4.000+ câu</strong>Đổi số động, chấm điểm &amp; lưu lịch sử tự động.</div>
+        <div class="hl-item"><strong>🎮 Đấu trường Toán học</strong>Mẹo tính nhanh &amp; hơn 100 màn thử thách theo cấp độ.</div>
+        <div class="hl-item"><strong>☁️ Đồng bộ tức thì</strong>Mọi bài học &amp; đề mới tự cập nhật không cần cài lại app.</div>
+      </div>
+
+      <div class="guide-box">
+        <div class="guide-title">🛠️ Hướng dẫn cài nhanh trên điện thoại Android</div>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span>Bấm nút xanh <strong>Tải Ứng Dụng Android (.apk)</strong> ở trên và chờ tải xong tệp <code>ThuVienHocTap.apk</code>.</span></li>
+          <li><span class="step-num">2</span><span>Mở tệp vừa tải. Nếu máy hỏi quyền bảo mật, chọn <strong>Cài đặt → Cho phép từ nguồn này</strong> rồi quay lại.</span></li>
+          <li><span class="step-num">3</span><span>Bấm <strong>Cài đặt (Install)</strong> → <strong>Mở</strong> ứng dụng và đăng nhập hoặc dùng thử miễn phí ngay.</span></li>
+        </ol>
+      </div>
+
+      <div class="ios-note">
+        🍎 <strong>Dùng iPhone / iPad?</strong> Bấm <strong>Mở Học Ngay Trên Web</strong>, sau đó trong Safari chọn biểu tượng <strong>Chia sẻ (⬆️) → Thêm vào MH chính</strong> để tạo biểu tượng học như ứng dụng thật.
+      </div>
+    </section>
+
+    <footer class="footer">
+      Cổng tải chính thức • Phiên bản mới nhất tự động đồng bộ
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      var ua = navigator.userAgent || '';
+      var tip = document.getElementById('deviceTip');
+      var btnWeb = document.getElementById('btnWeb');
+      var btnAndroid = document.getElementById('btnAndroid');
+      var actionsBox = document.getElementById('actionsBox');
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        tip.className = 'device-tip ios';
+        tip.innerHTML = '🍎 Bạn đang dùng <strong>iPhone / iPad</strong> — bấm nút <strong>Mở Học Ngay Trên Web</strong> bên dưới để vào học ngay không cần cài file .apk!';
+        btnWeb.classList.add('primary-focus');
+        if (actionsBox && btnWeb && btnAndroid) actionsBox.insertBefore(btnWeb, btnAndroid);
+      } else if (/Android/i.test(ua)) {
+        tip.className = 'device-tip android';
+        tip.innerHTML = '🤖 Bạn đang dùng <strong>Android</strong> — bấm nút xanh bên dưới để tải và cài đặt ứng dụng có hỗ trợ phát âm mượt nhất!';
+      } else {
+        tip.className = 'device-tip desktop';
+        tip.innerHTML = '💻 Bạn đang dùng <strong>Máy tính</strong> — có thể bấm <strong>Mở Học Ngay Trên Web</strong> để học ngay hoặc tải file <code>.apk</code> gửi sang điện thoại Android.';
+        btnWeb.classList.add('primary-focus');
+      }
+    })();
+  </script>
+</body>
+</html>
